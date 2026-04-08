@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'firebase/auth';
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'firebase/auth';
 import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, deleteDoc, getDocs } from 'firebase/firestore';
 
-// --- YOUR Firebase Configuration (Used when hosted externally) ---
-const customConfig = {
+// --- YOUR Firebase Configuration ---
+const firebaseConfig = {
   apiKey: "AIzaSyBBbm02ZOSdextVcKeU3MPbIg2oy7Ms58w",
   authDomain: "guessing-game-6fe79.firebaseapp.com",
   projectId: "guessing-game-6fe79",
@@ -14,12 +14,11 @@ const customConfig = {
   measurementId: "G-6JD7L2PH0T"
 };
 
-// Auto-detect environment: Use Canvas config if running here, otherwise use your custom DB
-const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : customConfig;
-const app = initializeApp(firebaseConfig);
+// Prevent duplicate initialization errors during hot reloads in Canvas
+const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
-const appId = typeof __app_id !== 'undefined' ? __app_id : "my-guessing-experiment"; 
+const appId = "my-guessing-experiment"; 
 
 // --- Game Constants ---
 const MIN_GUESS = 0;
